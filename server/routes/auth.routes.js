@@ -2,7 +2,7 @@ const router = require('express').Router();
 const ctrl = require('../controllers/auth.controller');
 const { authenticate } = require('../middleware/auth.middleware');
 const { authLimiter } = require('../middleware/rateLimit.middleware');
-const validate = require('../middleware/validate.middleware');
+const { validate } = require('../middleware/validate.middleware');
 const { loginValidation, registerValidation } = require('../utils/validators');
 
 router.post('/register', authLimiter, registerValidation, validate, ctrl.register);

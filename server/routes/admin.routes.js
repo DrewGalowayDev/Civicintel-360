@@ -12,10 +12,10 @@ router.put('/notifications/read-all', ctrl.markAllNotificationsRead);
 router.put('/notifications/:id/read', ctrl.markNotificationRead);
 
 // Admin only
-router.get('/system-stats', adminOnly(), ctrl.getSystemStats);
-router.get('/audit-logs', adminOnly(), ctrl.getAuditLogs);
-router.get('/audit-summary', adminOnly(), ctrl.getAuditSummary);
-router.get('/settings', adminOnly(), ctrl.getSystemSettings);
-router.put('/settings', superAdminOnly(), ctrl.updateSetting);
+router.get('/system-stats', adminOnly, ctrl.getSystemStats);
+router.get('/audit-logs', adminOnly, ctrl.getAuditLogs);
+router.get('/audit-summary', adminOnly, ctrl.getAuditSummary);
+router.get('/settings', adminOnly, ctrl.getSystemSettings);
+router.put('/settings', superAdminOnly, ctrl.updateSetting);
 
 module.exports = router;

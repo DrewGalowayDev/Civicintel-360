@@ -29,4 +29,6 @@ const upload = multer({
   limits: { fileSize: MAX_SIZE, files: 5 },
 });
 
-module.exports = { upload };
+const uploadFiles = upload.array('files', 5);
+
+module.exports = { upload, uploadFiles };

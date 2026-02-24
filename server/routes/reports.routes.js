@@ -4,7 +4,7 @@ const { authenticate, optionalAuth } = require('../middleware/auth.middleware');
 const { authorize } = require('../middleware/rbac.middleware');
 const { reportLimiter, anonymousLimiter } = require('../middleware/rateLimit.middleware');
 const { uploadFiles } = require('../middleware/upload.middleware');
-const validate = require('../middleware/validate.middleware');
+const { validate } = require('../middleware/validate.middleware');
 const { reportValidation, paginationValidation } = require('../utils/validators');
 
 // Public / optional-auth

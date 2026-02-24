@@ -39,6 +39,18 @@ export const connectSocket = () => {
 
 export const getSocket = () => socket;
 
+export const subscribeToEvent = (event, handler) => {
+  if (socket) {
+    socket.on(event, handler);
+  }
+};
+
+export const unsubscribeFromEvent = (event, handler) => {
+  if (socket) {
+    socket.off(event, handler);
+  }
+};
+
 export const disconnectSocket = () => {
   if (socket) {
     socket.disconnect();

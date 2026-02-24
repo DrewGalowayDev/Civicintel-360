@@ -3,7 +3,7 @@ const ctrl = require('../controllers/users.controller');
 const { authenticate } = require('../middleware/auth.middleware');
 const { authorize, adminOnly } = require('../middleware/rbac.middleware');
 
-router.use(authenticate, adminOnly());
+router.use(authenticate, adminOnly);
 
 router.get('/', ctrl.getAll);
 router.get('/:id', ctrl.getById);
