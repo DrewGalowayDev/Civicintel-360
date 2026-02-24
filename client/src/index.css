@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Digital Savanna Intelligence — Global Styles ===== */
+
+@layer base {
+  * {
+    @apply border-dark-600;
+  }
+
+  body {
+    @apply bg-dark-900 text-gray-100 antialiased;
+    font-family: 'Cabinet Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Clash Display', 'Cabinet Grotesk', system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-500 rounded-full hover:bg-dark-400;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary-600/40 text-white;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-primary-500/30 hover:shadow-lg hover:shadow-primary-500/5;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 via-accent-400 to-primary-300 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-accent-400 to-accent-300 bg-clip-text text-transparent;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-pending { @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30; }
+  .badge-investigating { @apply bg-blue-500/20 text-blue-400 border border-blue-500/30; }
+  .badge-in-progress { @apply bg-purple-500/20 text-purple-400 border border-purple-500/30; }
+  .badge-resolved { @apply bg-green-500/20 text-green-400 border border-green-500/30; }
+  .badge-closed { @apply bg-gray-500/20 text-gray-400 border border-gray-500/30; }
+  .badge-escalated { @apply bg-red-500/20 text-red-400 border border-red-500/30; }
+
+  /* Threat level badges */
+  .threat-critical { @apply bg-threat-critical/20 text-threat-critical border border-threat-critical/30; }
+  .threat-high { @apply bg-threat-high/20 text-threat-high border border-threat-high/30; }
+  .threat-medium { @apply bg-threat-medium/20 text-threat-medium border border-threat-medium/30; }
+  .threat-low { @apply bg-threat-low/20 text-threat-low border border-threat-low/30; }
+
+  /* Button base */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2
+           focus:ring-offset-dark-800 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-500 focus:ring-primary-500 shadow-lg shadow-primary-600/20;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary-600 text-white hover:bg-secondary-500 focus:ring-secondary-500;
+  }
+  .btn-accent {
+    @apply btn bg-accent-600 text-dark-900 hover:bg-accent-500 focus:ring-accent-500;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-gray-300 hover:bg-dark-700 hover:text-white border border-dark-600;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-500 focus:ring-red-500;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full px-4 py-2.5 bg-dark-700 border border-dark-500 rounded-xl text-gray-100
+           placeholder-gray-500 focus:outline-none focus:border-primary-500 focus:ring-1
+           focus:ring-primary-500 transition-colors duration-200;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply glass-card p-6 flex flex-col gap-2;
+  }
+
+  /* Kenya grid pattern overlay */
+  .kenya-grid {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 20h40M20 0v40' stroke='%23006600' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  /* Sidebar link */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-gray-400 text-sm font-medium
+           transition-all duration-200 hover:bg-dark-700 hover:text-white;
+  }
+  .sidebar-link-active {
+    @apply sidebar-link bg-primary-600/10 text-primary-400 border-l-2 border-primary-500;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
