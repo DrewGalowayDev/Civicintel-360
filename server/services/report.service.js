@@ -51,7 +51,7 @@ const ReportService = {
       NotificationService.notifyCountyOfficers(data.county_id, {
         title: 'New Report Submitted',
         message: `New ${data.category} report: "${data.title}"`,
-        type: data.priority === 'critical' ? 'danger' : 'info',
+        type: data.severity === 'critical' ? 'danger' : 'info',
         link: `/reports/${report.id}`,
       }).catch(err => logger.error('Notification failed', { error: err.message }));
     }
@@ -133,7 +133,7 @@ const ReportService = {
     const report = await Report.findById(reportId);
     if (!report) return null;
 
-    await Report.update(reportId, { status: 'escalated', priority: 'critical' });
+    await Report.update(reportId, { status: 'escalated', severity: 'critical' });
 
     await Report.addUpdate(reportId, {
       status: 'escalated',

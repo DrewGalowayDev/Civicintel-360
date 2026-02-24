@@ -45,7 +45,7 @@ const AIService = {
   calculateReportRiskScore(report) {
     const categoryWeight = CATEGORY_WEIGHTS[report.category] || 0.4;
     const statusWeight = STATUS_WEIGHTS[report.status] || 0.3;
-    const priorityMul = PRIORITY_MULTIPLIER[report.priority] || 1.0;
+    const priorityMul = PRIORITY_MULTIPLIER[report.severity] || 1.0;
 
     // Base score from category relevance
     let score = categoryWeight * 40;
@@ -91,7 +91,7 @@ const AIService = {
           SUM(CASE WHEN status IN ('pending','investigating','escalated') THEN 1 ELSE 0 END) AS open_reports,
           SUM(CASE WHEN status = 'resolved' THEN 1 ELSE 0 END) AS resolved_reports,
           SUM(CASE WHEN category = 'corruption' THEN 1 ELSE 0 END) AS corruption_reports,
-          SUM(CASE WHEN priority IN ('critical','high') THEN 1 ELSE 0 END) AS high_priority,
+          SUM(CASE WHEN severity IN ('critical','high') THEN 1 ELSE 0 END) AS hp_count,
           SUM(CASE WHEN created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY) THEN 1 ELSE 0 END) AS recent_reports,
           AVG(CASE WHEN status = 'resolved' THEN TIMESTAMPDIFF(HOUR, created_at, updated_at) ELSE NULL END) AS avg_resolution_hours
         FROM reports WHERE county_id = ?`,
@@ -122,7 +122,7 @@ const AIService = {
       const openReports = parseInt(reportStats.open_reports) || 0;
       const corruptionReports = parseInt(reportStats.corruption_reports) || 0;
       const recentReports = parseInt(reportStats.recent_reports) || 0;
-      const highPriority = parseInt(reportStats.high_priority) || 0;
+      const highPriority = parseInt(reportStats.hp_count) || 0;
       const resolvedReports = parseInt(reportStats.resolved_reports) || 0;
       const avgResolutionHrs = parseFloat(reportStats.avg_resolution_hours) || 0;
 

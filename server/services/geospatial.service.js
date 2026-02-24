@@ -105,7 +105,7 @@ const GeospatialService = {
       `SELECT c.id, c.name, c.latitude, c.longitude, c.population,
         COUNT(r.id) AS report_count,
         SUM(CASE WHEN r.status IN ('pending','investigating') THEN 1 ELSE 0 END) AS open_count,
-        SUM(CASE WHEN r.priority IN ('critical','high') THEN 1 ELSE 0 END) AS critical_count
+        SUM(CASE WHEN r.severity IN ('critical','high') THEN 1 ELSE 0 END) AS critical_count
       FROM counties c
       LEFT JOIN reports r ON r.county_id = c.id
       GROUP BY c.id
@@ -117,7 +117,7 @@ const GeospatialService = {
    * Get geospatial clusters for map visualization
    */
   async getReportClusters(countyId = null, category = null) {
-    let sql = `SELECT gps_lat, gps_lng, category, priority, status, title, id
+    let sql = `SELECT gps_lat, gps_lng, category, severity, status, title, id
                FROM reports WHERE gps_lat IS NOT NULL AND gps_lng IS NOT NULL`;
     const params = [];
     if (countyId) { sql += ' AND county_id = ?'; params.push(countyId); }

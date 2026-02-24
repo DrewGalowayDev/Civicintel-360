@@ -11,11 +11,13 @@ import Button from '../../components/ui/Button';
 import { Eye, EyeOff, UserPlus } from 'lucide-react';
 
 const schema = z.object({
-  full_name: z.string().min(2, 'Full name required'),
+  full_name: z.string().min(2, 'Full name required').max(150, 'Name too long'),
   email: z.string().email('Valid email required'),
-  phone: z.string().regex(/^(\+254|0)\d{9}$/, 'Valid Kenyan phone number required'),
+  phone: z.string().optional().or(z.literal('')),
   county_id: z.string().optional(),
-  password: z.string().min(8, 'Minimum 8 characters'),
+  password: z.string()
+    .min(8, 'Minimum 8 characters')
+    .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, 'Must include uppercase, lowercase, and a number'),
   confirmPassword: z.string(),
 }).refine(d => d.password === d.confirmPassword, {
   message: 'Passwords do not match', path: ['confirmPassword'],
@@ -36,13 +38,14 @@ export default function Register() {
 
   const onSubmit = async (data) => {
     try {
-      const { confirmPassword, ...payload } = data;
+      const { confirmPassword, phone, ...payload } = data;
+      if (phone) payload.phone = phone;
       if (payload.county_id) payload.county_id = parseInt(payload.county_id);
       const result = await registerMutation.mutateAsync(payload);
       const { user, accessToken, refreshToken } = result.data;
       setAuth(user, accessToken, refreshToken);
       navigate('/dashboard');
-    } catch { /* handled */ }
+    } catch { /* handled by onError */ }
   };
 
   return (

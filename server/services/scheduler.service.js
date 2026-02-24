@@ -67,11 +67,11 @@ const SchedulerService = {
             `SELECT id, title FROM reports
              WHERE status = 'pending'
                AND created_at < DATE_SUB(NOW(), INTERVAL 14 DAY)
-               AND priority != 'critical'`
+               AND severity != 'critical'`
           );
           for (const report of staleReports) {
             await query(
-              `UPDATE reports SET priority = 'high', status = 'escalated' WHERE id = ?`,
+              `UPDATE reports SET severity = 'high', status = 'escalated' WHERE id = ?`,
               [report.id]
             );
             logger.info(`Auto-escalated stale report: ${report.id}`);

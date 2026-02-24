@@ -31,7 +31,7 @@ const AnalyticsService = {
         COUNT(*) AS total_reports,
         SUM(CASE WHEN status = 'resolved' THEN 1 ELSE 0 END) AS resolved,
         SUM(CASE WHEN category = 'corruption' THEN 1 ELSE 0 END) AS corruption,
-        SUM(CASE WHEN priority IN ('critical','high') THEN 1 ELSE 0 END) AS high_priority
+        SUM(CASE WHEN severity IN ('critical','high') THEN 1 ELSE 0 END) AS hp_count
       FROM reports
       WHERE created_at >= DATE_SUB(NOW(), INTERVAL ? MONTH)
       GROUP BY month ORDER BY month`,
@@ -57,7 +57,7 @@ const AnalyticsService = {
   },
 
   async getReportHeatmapData(countyId = null) {
-    let sql = `SELECT gps_lat AS lat, gps_lng AS lng, category, priority, status
+    let sql = `SELECT gps_lat AS lat, gps_lng AS lng, category, severity, status
                FROM reports WHERE gps_lat IS NOT NULL AND gps_lng IS NOT NULL`;
     const params = [];
     if (countyId) { sql += ' AND county_id = ?'; params.push(countyId); }

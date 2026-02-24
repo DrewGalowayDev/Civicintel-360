@@ -17,7 +17,13 @@ export const useLogin = () => {
 export const useRegister = () => {
   return useMutation({
     mutationFn: (data) => api.post('/auth/register', data),
-    onError: (err) => toast.error(err.message || 'Registration failed'),
+    onError: (err) => {
+      if (err.errors && Array.isArray(err.errors)) {
+        err.errors.forEach(e => toast.error(e.message || e));
+      } else {
+        toast.error(err.message || 'Registration failed');
+      }
+    },
   });
 };
 

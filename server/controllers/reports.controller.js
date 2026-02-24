@@ -16,7 +16,7 @@ exports.getAll = async (req, res, next) => {
       county_id: req.query.county_id,
       category: req.query.category,
       status: req.query.status,
-      priority: req.query.priority,
+      severity: req.query.severity,
       department_id: req.query.department_id,
       search: req.query.search,
       sort: req.query.sort || 'created_at',

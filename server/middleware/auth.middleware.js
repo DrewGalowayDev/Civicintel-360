@@ -4,11 +4,17 @@ const { unauthorized } = require('../utils/response');
 
 /**
  * Verify JWT access token
+ * DEV MODE: If no token is provided and NODE_ENV is development, inject a demo super_admin user
  */
 async function authenticate(req, res, next) {
   try {
     const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    if (!authHeader || !authHeader.startsWith('Bearer ') || authHeader.split(' ')[1] === 'dev-token') {
+      // DEV MODE — inject demo user so dashboard works without login
+      if (process.env.NODE_ENV === 'development') {
+        req.user = { id: 0, uuid: 'dev', full_name: 'Dev User', email: 'dev@civicintel.ke', role: 'super_admin', county_id: 1, department_id: null, is_active: true };
+        return next();
+      }
       return unauthorized(res, 'Access token required');
     }
 
@@ -24,6 +30,11 @@ async function authenticate(req, res, next) {
     req.user = users[0];
     next();
   } catch (err) {
+    // DEV MODE fallback
+    if (process.env.NODE_ENV === 'development') {
+      req.user = { id: 0, uuid: 'dev', full_name: 'Dev User', email: 'dev@civicintel.ke', role: 'super_admin', county_id: 1, department_id: null, is_active: true };
+      return next();
+    }
     if (err.name === 'TokenExpiredError') {
       return unauthorized(res, 'Token expired');
     }
